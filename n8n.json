@@ -1,0 +1,117 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "446f1553-415b-4932-a45d-9af20b5bf5ca",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "url": "https://www.bleepingcomputer.com/feed/",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "015f16ab-447a-4e96-938b-1e7401f6eec1",
+      "name": "RSS Read"
+    },
+    {
+      "parameters": {
+        "authentication": "webhook",
+        "content": "={{ $json.creator }}\n{{ $json.title }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.discord",
+      "typeVersion": 2,
+      "position": [
+        704,
+        0
+      ],
+      "id": "197dddc1-bead-489b-a0f9-d9d26857ea75",
+      "name": "Discord",
+      "webhookId": "d07d7c19-2993-4062-a9e7-c3c6695c7db2",
+      "credentials": {
+        "discordWebhookApi": {
+          "id": "jEysZ3fuK5TalqM7",
+          "name": "Discord Webhook account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "maxItems": 3
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        464,
+        0
+      ],
+      "id": "b51568b6-d036-441f-b882-f16d38df9166",
+      "name": "Limit"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "RSS Read",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS Read": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Discord": {
+      "main": [
+        []
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "Discord",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "567d9dc5-5565-4add-ad37-1c8a07ad5e30",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "889cefb98124b86e2b894faa75931ddb972f9c4336972d176156ce5a644df735"
+  },
+  "id": "HwMVJvEgPid7luWr",
+  "tags": []
+}
